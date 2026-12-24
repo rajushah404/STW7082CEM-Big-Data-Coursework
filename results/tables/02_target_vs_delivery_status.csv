@@ -1,0 +1,5 @@
+Late_delivery_risk,Delivery Status,count
+0,Shipping canceled,7754
+0,Shipping on time,32196
+1,Late delivery,98977
+0,Advance shipping,41592

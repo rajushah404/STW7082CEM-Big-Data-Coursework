@@ -1,0 +1,5 @@
+model,label,prediction,count
+Gradient-Boosted Trees,0.0,0.0,5203
+Gradient-Boosted Trees,0.0,1.0,720
+Gradient-Boosted Trees,1.0,0.0,2968
+Gradient-Boosted Trees,1.0,1.0,4260

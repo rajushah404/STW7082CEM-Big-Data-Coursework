@@ -1,0 +1,2 @@
+model,accuracy,f1,weightedPrecision,weightedRecall,roc_auc,best_max_depth,best_max_iter,cv_training_seconds
+Gradient-Boosted Trees,0.7195650520872937,0.7161099463200649,0.7569418376355733,0.7195650520872938,0.7575873637899252,4,40,94.6

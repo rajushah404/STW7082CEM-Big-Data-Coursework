@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Scale=0.82]
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,float,booktabs,array,enumitem,microtype,xurl}
+\usepackage{titlesec,tocloft,fancyhdr,caption,listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{qrcode}
+\graphicspath{{./}{../evidence/}}
+\definecolor{headblue}{HTML}{2E5C8A}
+\definecolor{darkblue}{HTML}{1F3B57}
+\definecolor{rowtint}{HTML}{F2F6FB}
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{kw}{HTML}{0033B3}
+\definecolor{str}{HTML}{067D17}
+\definecolor{com}{HTML}{8C8C8C}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\linespread{1.12}
+% headings
+\titleformat{\section}{\sffamily\Large\bfseries\color{headblue}}{\thesection}{0.8em}{}[{\vspace{2pt}\color{headblue}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{darkblue}}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+% captions
+\captionsetup{font={small,it},labelfont={bf,sf,color=darkblue},labelsep=colon,justification=centering,skip=6pt}
+\captionsetup[table]{position=above}
+% lists
+\setlist{itemsep=2pt,topsep=2pt,leftmargin=1.4em}
+% header / footer
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{gray}STW7082CEM Big Data Management and Data Visualisation}
+\fancyhead[R]{\sffamily\footnotesize\color{gray}Raju Shah}
+\fancyfoot[R]{\sffamily\small\thepage\ \textcolor{gray}{| Page}}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{lightgray}\hrule width\headwidth height\headrulewidth}
+% toc look
+\renewcommand{\cfttoctitlefont}{\sffamily\Large\bfseries\color{headblue}}
+\renewcommand{\cftloftitlefont}{\sffamily\Large\bfseries\color{headblue}}
+\renewcommand{\cftlottitlefont}{\sffamily\Large\bfseries\color{headblue}}
+\renewcommand{\cftsecfont}{\sffamily\bfseries}\renewcommand{\cftsecpagefont}{\sffamily\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+% code listings
+\lstdefinelanguage{PowerShell}{morekeywords={param,if,else,try,finally,throw,foreach,return,function},sensitive=false,morecomment=[l]{\#},morestring=[b]",morestring=[b]'}
+\lstset{basicstyle=\ttfamily\scriptsize,backgroundcolor=\color{codebg},frame=leftline,framerule=2pt,rulecolor=\color{headblue},
+  numbers=left,numberstyle=\tiny\color{com},numbersep=8pt,xleftmargin=2.2em,breaklines=true,breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{com}{$\hookrightarrow$}\space},keywordstyle=\color{kw}\bfseries,stringstyle=\color{str},
+  commentstyle=\color{com}\itshape,showstringspaces=false,columns=fullflexible,keepspaces=true,tabsize=4,upquote=true,
+  aboveskip=4pt,belowskip=8pt}
+\begin{document}
+% ================= COVER =================
+\begin{titlepage}
+\newgeometry{margin=0cm}
+\thispagestyle{empty}
+\noindent\colorbox{headblue}{\parbox[c][0.55cm]{\paperwidth}{\mbox{}}}
+\vspace{1.6cm}
+\begin{center}\includegraphics[width=12cm]{logo_cropped.png}\end{center}
+\vspace{1.1cm}
+\noindent\colorbox{headblue}{\parbox[c][1.5cm][c]{\paperwidth}{\centering\color{white}
+  {\sffamily\Large\bfseries STW7082CEM\hspace{0.6em}{\color{white!55!headblue}|}\hspace{0.6em}Big Data Management and Data Visualisation\par}}}
+\vfill
+\begin{center}
+\begin{minipage}{0.78\paperwidth}\centering
+{\sffamily\small\bfseries\color{headblue}\addfontfeature{LetterSpace=12} COURSEWORK REPORT\par}
+\vspace{16pt}
+{\sffamily\bfseries\fontsize{30}{37}\selectfont\color{darkblue} Predicting Late Deliveries\\[2pt] in a Global Supply Chain\par}
+\vspace{18pt}{\color{headblue}\rule{2.8cm}{2pt}}\vspace{18pt}
+
+{\fontsize{15}{20}\selectfont Big Data Processing with Apache Spark (PySpark)\\ and Visual Analytics with Tableau\par}
+\vspace{12pt}
+{\itshape\color{darkgray} Dataset: DataCo Smart Supply Chain for Big Data Analysis (Kaggle)\par}
+\end{minipage}
+\end{center}
+\vfill
+\begin{center}
+\begin{minipage}{0.70\paperwidth}
+\colorbox{rowtint}{\parbox[c][3.0cm][c]{\linewidth}{%
+\hspace*{18pt}\begin{minipage}[c]{0.40\linewidth}
+{\sffamily\footnotesize\bfseries\color{headblue}\addfontfeature{LetterSpace=10} SUBMITTED BY}\\[6pt]
+{\sffamily\Large\bfseries\color{darkblue} Raju Shah}\\[4pt]
+{\sffamily ID: 260026}
+\end{minipage}\hfill
+{\color{headblue}\rule[-0.85cm]{1.2pt}{1.7cm}}\hfill
+\begin{minipage}[c]{0.40\linewidth}\raggedleft
+{\sffamily\footnotesize\bfseries\color{headblue}\addfontfeature{LetterSpace=10} SUBMITTED TO}\\[6pt]
+{\sffamily\Large\bfseries\color{darkblue} Mr. Siddhartha Neupane}\\[4pt]
+{\sffamily Module Leader}
+\end{minipage}\hspace*{18pt}}}
+\end{minipage}
+\end{center}
+\vspace{2.2cm}
+\noindent\colorbox{headblue}{\parbox[c][0.55cm]{\paperwidth}{\mbox{}}}
+\restoregeometry
+\end{titlepage}
+% ================= FRONT MATTER =================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\vspace{1cm}
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+% ================= BODY =================
+\section{Introduction}
+Late deliveries are one of the most visible failures of an e-commerce supply chain: they reduce customer satisfaction and create avoidable operational work. Logistics systems record every order and shipment, producing data too large and varied to analyse comfortably in spreadsheets. This project uses Apache Spark, through its Python interface PySpark, and Tableau to analyse the DataCo Smart Supply Chain dataset (Constante, Silva and Pereira, 2019). The aim is to understand where late-delivery risk occurs and whether it can be predicted at the moment an order is placed.
+
+Three questions guide the work. First, how does the recorded late-delivery risk vary across shipping modes, markets, regions, months and product categories? Second, do customers form distinct groups based on their purchase history? Third, how well can three Spark MLlib classifiers (Logistic Regression, Random Forest and Gradient-Boosted Trees) predict late-delivery risk for orders from a later period than the one they were trained on? Results are presented in three Tableau dashboards; Figure~\ref{fig:pipeline} summarises the pipeline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{fig_pipeline.png}
+\caption{Project pipeline (author's own diagram)}\label{fig:pipeline}
+\end{figure}
+\section{Big Data: Nature, Evolution and Relevance}
+\subsection{What makes data ``big''}
+Laney (2001) described big data through three characteristics: volume (how much data there is), velocity (how fast it arrives) and variety (how many different forms it takes). Later work added veracity, the uncertainty in data quality, and value, the benefit that can be extracted from it (Gandomi and Haider, 2015). Gandomi and Haider (2015) stress that there is no fixed size threshold: data becomes ``big'' when conventional single-machine tools can no longer store or process it efficiently, so the definition depends on the organisation and its tools. Supply-chain data shows these characteristics, combining transactions, locations, timestamps and, in the full DataCo release, clickstream logs.
+
+\subsection{Evolution of processing frameworks}
+Google's MapReduce model (Dean and Ghemawat, 2008), popularised by Apache Hadoop, made it practical to process very large datasets on clusters of ordinary machines by dividing work into parallel \emph{map} and \emph{reduce} stages. However, MapReduce writes intermediate results to disk between stages, which makes iterative algorithms, such as most machine-learning training procedures, slow. Apache Spark addressed this with resilient distributed datasets (RDDs) that keep working data in memory and can be rebuilt from their lineage if a machine fails (Zaharia et al., 2012). Spark later added a DataFrame and SQL layer with automatic query optimisation (Armbrust et al., 2015) and a distributed machine-learning library, MLlib (Meng et al., 2016). A single engine can therefore handle cleaning, querying, streaming and modelling (Zaharia et al., 2016), which is why Spark suits this project: every step from raw CSV to trained model runs in one framework.
+
+\subsection{Impact on business and society}
+In supply chains, analytics supports demand forecasting, inventory planning and delivery-risk monitoring. Waller and Fawcett (2013) argue that predictive analytics will transform supply-chain design and management, and Wang et al. (2016) review applications from sourcing to sales, identifying earlier, better-informed decisions as the main benefit. Big data also raises social concerns. boyd and Crawford (2012) warn that large datasets can create false objectivity, embed collection biases and raise privacy and consent issues. These concerns apply here: the DataCo file contains customer names and street addresses. This project therefore reports only aggregates, never uses personal identifiers as model inputs, and removes the masked email and password columns.
+
+\section{Environment and Implementation}
+\subsection{Software environment}
+All work was carried out on a single Windows laptop (user \texttt{raju\_\allowbreak{}shah\textbackslash{}\allowbreak{}rajus}, computer name \texttt{Raju\_\allowbreak{}Shah}). Table 1 lists the components, and Figures~\ref{fig:env} and~\ref{fig:tableau} show the installed software. The screenshot of each Spark run appears next to the result it produced, and \ref{app:evidence} indexes all of them.
+
+\begin{table}[H]
+\centering
+\caption{Software environment}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr0.255\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.288\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.457\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{headblue}\textcolor{white}{\sffamily\bfseries Component} & \textcolor{white}{\sffamily\bfseries Version} & \textcolor{white}{\sffamily\bfseries Role in the project} \\
+\midrule
+Hardware & Intel Core i7-13700HX, 16 GB RAM, 24 logical cores & Spark local mode uses the CPU cores as parallel workers \\
+\rowcolor{rowtint}Python & 3.12.14 (project virtual environment) & Runs the PySpark driver programs \\
+Apache Spark / PySpark & 3.5.6, local[*] mode & Data processing, Spark SQL and MLlib \\
+\rowcolor{rowtint}Java runtime & OpenJDK 17.0.21 (Eclipse Temurin), bundled in the project & Spark runs on the Java Virtual Machine \\
+Tableau Public & 2026.3.2 & Interactive dashboards built from Spark outputs \\
+\rowcolor{rowtint}Windows PowerShell & 5.1 & Launcher scripts that configure and run each Spark job \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,keepaspectratio]{00_environment.png}
+\caption{Installed Python, PySpark and Java versions with user and computer ID}\label{fig:env}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{06d_tableau_public_installed.png}
+\caption{Tableau Public 2026.3.2 installed, showing the model-results dashboard}\label{fig:tableau}
+\end{figure}
+Spark ran in \textbf{local mode}: the driver and executors share one machine, and each job is split into tasks that run in parallel on the CPU cores. For reproducibility the project keeps its own Python environment and Java 17 runtime. A PowerShell launcher (\ref{app:code}) sets \texttt{JAVA\_\allowbreak{}HOME} and the interpreter for every run, and temporarily maps the project folder to a short drive letter because the folder name \emph{BIG DATA} contains a space that Spark's Windows paths handle poorly. The warning that \texttt{winutils.\allowbreak{}exe} is missing concerns Hadoop file-permission utilities the project does not use; every script completed successfully (\ref{app:evidence}).
+
+\subsection{Pipeline design}
+The analysis is split into five PySpark scripts, so each stage can be run and evidenced separately:
+
+\begin{itemize}
+  \item \textbf{01 Data profile:} reads the raw CSV (Latin-1 encoding) and reports the schema, target distribution and a leakage check.
+  \item \textbf{02 Cleaning:} validates header and types, removes duplicates, parses timestamps, drops the columns in Table 2 and adds order month, weekday and hour.
+  \item \textbf{03 Spark SQL:} computes order-level late-delivery rates by mode, market, region and month, and category profitability.
+  \item \textbf{04 Clustering and models:} builds leakage-free features, fits K-Means, and trains Logistic Regression and Random Forest.
+  \item \textbf{05 Boosting and scaling:} trains Gradient-Boosted Trees on identical inputs and times a fixed workload on different numbers of cores.
+\end{itemize}
+Scripts refuse to overwrite earlier outputs, so each result traces to one run. Tableau receives only CSV files written by Spark and performs no analysis itself, keeping PySpark exclusively for analysis and Tableau for visualisation.
+
+\section{Dataset}
+\subsection{Source and suitability}
+The DataCo Smart Supply Chain dataset was published by Constante, Silva and Pereira (2019) and is hosted on Kaggle. The file analysed is \texttt{DataCoSupplyChainDataset.\allowbreak{}csv}, downloaded directly from \url{https://www.kaggle.com/api/v1/datasets/download/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis/DataCoSupplyChainDataset.csv}. The archive's second data file, \texttt{tokenized\_\allowbreak{}access\_\allowbreak{}logs.\allowbreak{}csv}, was not used, and no datasets were merged. The CSV holds 180,519 order-item rows and 53 columns covering orders from January 2015 to January 2018. It contains strings, categories, integers, floating-point numbers, date-times and a binary target, \texttt{Late\_\allowbreak{}delivery\_\allowbreak{}risk}, exceeding the brief's minimum of 500 rows, 10 columns and three data types. The profiling run that confirmed the row count, column count and schema is shown in Figure~\ref{fig:profile-start}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{01a_data_profile_start.png}
+\caption{Run 01 (data profile), start: 180,519 rows, 53 columns and the inferred schema}\label{fig:profile-start}
+\end{figure}
+
+\subsection{Cleaning and column retention}
+Cleaning found no duplicate rows and every timestamp parsed, so no rows were removed. Only 11 values were missing outside the dropped columns (8 customer surnames and 3 customer ZIP codes). Nine columns were removed for the reasons in Table 2, leaving \textbf{44 of 53 original columns (83.0\%)}, above the brief's 80\% threshold. Three engineered columns (order month, weekday and hour) were added. Figure~\ref{fig:clean} shows the cleaning run.
+
+\begin{table}[H]
+\centering
+\caption{Columns removed during cleaning}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr0.399\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.601\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{headblue}\textcolor{white}{\sffamily\bfseries Column(s)} & \textcolor{white}{\sffamily\bfseries Reason for removal} \\
+\midrule
+Product Description & Empty in all 180,519 rows \\
+\rowcolor{rowtint}Customer Email, Customer Password & Masked placeholder values with no information; also personal data \\
+Product Image & Contains only image URLs \\
+\rowcolor{rowtint}Order Zipcode & Blank in 155,679 rows (86\%) \\
+Days for shipping (real), Delivery Status, Order Status, shipping date (DateOrders) & Only known after shipment, so they would leak the outcome into an order-time model (Section 4.3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\linewidth,keepaspectratio]{02_clean_data.png}
+\caption{Run 02 (cleaning): 180,519 rows retained, 44 of 53 original columns (83.0\%)}\label{fig:clean}
+\end{figure}
+\subsection{Target leakage audit}
+Target leakage occurs when a model is given information that would not be available at prediction time, which produces results that look excellent but are useless in practice (Kaufman et al., 2012). The profiling run showed that every positive \texttt{Late\_\allowbreak{}delivery\_\allowbreak{}risk} row has the delivery status \emph{Late delivery}, and that the target agrees with ``actual shipping days > scheduled days'' for 176,096 of 180,519 rows (97.55\%) (Figure~\ref{fig:profile-end}). The label is essentially a record of what happened after shipping, so post-shipment columns would let a model score almost perfectly without learning anything useful. They were excluded, and the models use only information available when the order is placed.
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{01b_data_profile_end.png}
+\caption{Run 01, end: target distribution, target versus delivery status, and 97.55\% leakage agreement}\label{fig:profile-end}
+\end{figure}
+
+\subsection{Changes from the project proposal}
+The dataset is unchanged from the proposal, but four details changed. (1) The proposal described the target as roughly balanced; profiling showed 45.2\% on-time and 54.8\% late-risk rows. (2) The proposed random stratified 80/20 split was replaced by a \textbf{chronological} split. A random split would let the models learn from orders placed after some of the test orders, which overstates performance for a forecasting task. (3) Numbered scripts replaced Jupyter notebooks, making each run self-contained and easy to evidence. (4) A third classifier and a scaling experiment were added.
+
+\section{Analytical Methods}
+\subsection{Spark SQL exploration}
+The 180,519 item rows represent 65,752 distinct orders; target and shipping mode never vary within an order, so delivery rates were calculated per \textbf{order} to avoid counting large orders repeatedly. Product-category profitability was calculated at item level, using an estimated item profit defined as \emph{Order Item Total × Order Item Profit Ratio}; the dataset has no direct profit-amount field at item level.
+
+\subsection{Chronological split and point-in-time features}
+Orders were sorted by timestamp, and the latest 20\% (13,151 orders placed after 9 July 2017, 22:53) were held out as an untouched test period; the remaining 52,601 orders formed the training period. Each order was described by order-time attributes (shipping mode, scheduled days, market, region, segment, basket size, value, discount, order time) and four customer-history features: prior-order count and the average value, quantity and discount rate of prior orders. These history features were computed with a Spark window function that ends at the customer's \emph{previous} order, so no feature uses future information. The scaler, the clustering model and the categorical encoders were all fitted on the training period only.
+
+\subsection{K-Means customer segmentation}
+K-Means was chosen because it is distributed in MLlib, scales linearly and gives interpretable centroids. The four standardised history features were clustered for k = 2 to 6, and the number of clusters was chosen by the silhouette score, which compares how close each point is to its own cluster with how close it is to the nearest other cluster (Rousseeuw, 1987). The segment label was profiled and passed to the classifiers as a feature.
+
+\subsection{Classification models}
+Three classifiers of increasing flexibility were compared. \textbf{Logistic Regression} is a linear baseline whose coefficients are easy to interpret. \textbf{Random Forest} averages many decision trees trained on bootstrap samples, which captures non-linear effects and interactions such as shipping mode combined with scheduled days (Breiman, 2001). \textbf{Gradient-Boosted Trees} build shallow trees one after another, each correcting the errors of the previous ones, and often perform best on tabular data (Friedman, 2001). Categorical features were indexed and one-hot encoded inside Spark ML pipelines. Each model was tuned with three-fold cross-validation on the training period, using the area under the ROC curve (ROC-AUC) as the selection criterion (Fawcett, 2006). The final models were evaluated once on the test period using accuracy, weighted precision, recall and F1, ROC-AUC and \textbf{late-class recall}, the share of genuinely late orders that the model flags.
+
+\subsection{Scaling experiment}
+To test the framework, script 05 runs one workload (reading the data, aggregating to orders, a Spark SQL summary and a Logistic Regression fit) with Spark limited to 1, 2, 4 and all 24 cores, after an untimed warm-up run.
+
+\section{Results and Visualisation}
+The charts in this section are Tableau dashboards built from the CSV files written by Spark (Figures~\ref{fig:dash1}, \ref{fig:dash2} and~\ref{fig:dash3}). Each dashboard is followed by the Spark console output that produced its figures. Live, interactive versions are published on Tableau Public (\ref{app:live}).
+
+\subsection{Delivery operations}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{06a_tableau_dashboard_delivery_operations.png}
+\caption{Tableau dashboard 1: late-delivery rate by shipping mode, market, region and month}\label{fig:dash1}
+\end{figure}
+Shipping mode dominates late-delivery risk (Figure~\ref{fig:dash1}). At order level, 95.3\% of First Class orders (10,079) and 76.7\% of Second Class orders (12,778) carry the late-risk label, compared with 46.2\% for Same Day (3,571) and 38.1\% for Standard Class (39,324). The faster services are late most often because their scheduled windows are tighter: one and two days for First and Second Class against four for Standard Class. By contrast, markets differ by little more than one percentage point (54.1\% in Africa to 55.3\% in Pacific Asia). Regions range from 49.5\% (Canada, 309 orders) to 57.6\% (Central Africa, 556 orders), and both extremes are among the smallest regions, so they should be read with their order counts. Monthly rates stay between 52.5\% and 57.3\% with no visible trend or seasonality. Risk depends on the service promise far more than on geography or time. The Spark SQL output behind these rates is shown in Figures~\ref{fig:sql-modes} and~\ref{fig:sql-monthly}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{03a_spark_sql_eda_modes_markets_regions.png}
+\caption{Run 03 (Spark SQL), part 1: shipping-mode, market and regional performance}\label{fig:sql-modes}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{03b_spark_sql_eda_monthly.png}
+\caption{Run 03, part 2: monthly delivery performance}\label{fig:sql-monthly}
+\end{figure}
+
+\subsection{Products, customer segments and scaling}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{06b_tableau_dashboard_products_customers.png}
+\caption{Tableau dashboard 2: category profit, K-Means segments, silhouette scores and Spark core scaling}\label{fig:dash2}
+\end{figure}
+Fishing generates the highest estimated item profit (\$757,333 from \$6.23 million of sales), followed by Cleats (\$495,361) and Camping \& Hiking (\$428,291). Most profit ratios lie between 10\% and 15\%, so the ranking reflects volume more than margin (Figure~\ref{fig:sql-categories}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{03c_spark_sql_eda_categories_end.png}
+\caption{Run 03, part 3: category profitability and output files}\label{fig:sql-categories}
+\end{figure}
+
+K-Means with k = 2 achieved a silhouette score of 0.712, clearly above the alternatives (0.489 to 0.569). Segment 0 (38,365 training orders) contains returning customers with an average of 2.85 prior orders, a historical order value of \$546.69 and a 10.4\% discount rate. Segment 1 (14,236 orders) contains new or almost new customers with 0.16 prior orders on average and a \$27.93 historical order value. The clustering essentially separates customers with and without purchase history (Figure~\ref{fig:clustering}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{04a_clustering_models_start.png}
+\caption{Run 04 (clustering and models), start: K-Means silhouette scores for k = 2 to 6}\label{fig:clustering}
+\end{figure}
+
+In the scaling test, the workload took 18.8 seconds on one core, 9.6 seconds on two, 6.6 seconds on four and 5.4 seconds on 24 cores. That is a 1.96× speed-up with two cores but only 3.5× with 24, which Section 7 discusses. Figure~\ref{fig:gbt-scaling} shows these timings together with the Gradient-Boosted Trees results.
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{05_gbt_and_spark_scaling.png}
+\caption{Run 05: Gradient-Boosted Trees metrics and the core-scaling timings}\label{fig:gbt-scaling}
+\end{figure}
+
+\subsection{Model performance}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{06c_tableau_dashboard_model_results.png}
+\caption{Tableau dashboard 3: test-period metrics, confusion matrices, feature importance and predicted probability by mode}\label{fig:dash3}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Test-period results (13,151 orders; 7,228 actually late)}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr0.287\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.126\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.126\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.120\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.198\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{headblue}\textcolor{white}{\sffamily\bfseries Model} & \textcolor{white}{\sffamily\bfseries Accuracy} & \textcolor{white}{\sffamily\bfseries Weighted F1} & \textcolor{white}{\sffamily\bfseries ROC-AUC} & \textcolor{white}{\sffamily\bfseries Late orders caught} & \textcolor{white}{\sffamily\bfseries False alarms} \\
+\midrule
+Majority class (always ``late'') & 54.96\% & – & 0.500 & 7,228 (100\%) & 5,923 \\
+\rowcolor{rowtint}Logistic Regression & 69.88\% & 69.41\% & 0.733 & 4,036 (55.8\%) & 769 \\
+Random Forest & 71.67\% & 71.40\% & 0.756 & \textbf{4,321 (59.8\%)} & 819 \\
+\rowcolor{rowtint}Gradient-Boosted Trees & \textbf{71.96\%} & \textbf{71.61\%} & \textbf{0.758} & 4,260 (58.9\%) & \textbf{720} \\
+\bottomrule
+\end{tabular}
+\end{table}
+All three models clearly beat the majority-class baseline of 54.96\% (Table 3; Spark output in Figures~\ref{fig:models} and~\ref{fig:gbt-scaling}). Gradient-Boosted Trees achieved the best accuracy, F1 and ROC-AUC and raised the fewest false alarms, while Random Forest caught the largest number of genuinely late orders. The tree models differ by only about 0.3 percentage points, so on one test period neither is clearly better; the choice depends on whether catching delays or avoiding false alarms matters more. Both tree models rank shipping-mode indicators and scheduled shipping days as their most important features. Order hour also scores highly (0.141 for Gradient-Boosted Trees), which is unexpected and may reflect how the dataset's timestamps were generated rather than real operational behaviour. The customer-history and segment features contribute little. Mean predicted probabilities by mode (94\% First Class, about 40\% Standard Class) mirror the observed rates, confirming that the models mainly learned the shipping-mode effect.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\linewidth,keepaspectratio]{04b_clustering_models_end.png}
+\caption{Run 04, end: chronological split and Logistic Regression / Random Forest metrics}\label{fig:models}
+\end{figure}
+
+\section{Critical Discussion}
+\subsection{Evaluation of the methods}
+The project's main methodological strength is its control of leakage. Post-shipment columns were removed, rows were aggregated to orders, the test period lies strictly after the training period, and customer histories use only earlier orders. Random-split approaches can report higher accuracy, but such figures would not hold for genuinely new orders. Spark ML pipelines kept encoding and fitting reproducible.
+
+The scaling experiment, however, exposes the limits of the big-data claim. The cleaned file is about 73 MB and fits easily in a laptop's memory. The speed-up flattens after four cores because, with a small dataset, task scheduling, data shuffles and Java Virtual Machine overheads take up a growing share of the run time, a pattern consistent with Amdahl's law. A single-machine library such as pandas would probably be as fast for this volume. Spark's value is that the same code would run unchanged on a cluster as data grows, although local mode cannot test network shuffles or fault tolerance.
+
+K-Means also has weaknesses. The two-cluster solution largely separates customers with zero history from those with some, a split that a simple rule could also produce, and the silhouette score naturally favours such well-separated groups. The algorithm is sensitive to its random initialisation: between two runs the silhouette for k = 3 moved from 0.521 to 0.489 and the cluster numbers swapped, although the selected k = 2 solution was the same. Finally, tuning grids were small, the threshold stayed at 0.5, and only one test period was used.
+
+\subsection{Evaluation of the results}
+Late-delivery rates are almost identical across markets and months, suggesting that the data may be simulated or heavily processed, so findings may not transfer to a real operation. Most of the predictive gain over the baseline comes from shipping mode and scheduled days, information a manager could read from a simple table. The models also miss roughly 40\% of late orders. Operational use would require a threshold set from the costs of missed delays and false alarms, and checks on several later periods. Feature importance shows association, not cause: First Class orders are not late \emph{because} of the label, but because the service promises a delivery time that the operation rarely meets.
+
+\section{Conclusion}
+This project built a reproducible PySpark pipeline that cleans and analyses 180,519 supply-chain records, segments customers, compares three MLlib classifiers on a later test period and presents results in three Tableau dashboards. The main finding is that late-delivery risk is driven by the shipping service promise: First Class orders are labelled late 95\% of the time, compared with 38\% for Standard Class, while markets, regions and months differ very little. Gradient-Boosted Trees reached 72.0\% accuracy and a ROC-AUC of 0.758, against a 55.0\% baseline, but every model still missed around two in five late orders. Future work should set cost-based decision thresholds, test the models over several rolling periods and run the same pipeline on a multi-node cluster with larger or streaming data, where Spark's distributed design would provide real benefit.
+
+% ================= REFERENCES =================
+\clearpage
+\section*{References}\addcontentsline{toc}{section}{References}
+{\sloppy\begin{list}{}{\leftmargin=1.5em\itemindent=-1.5em\itemsep=4pt\parsep=0pt}
+\item Armbrust, M., Xin, R.S., Lian, C., Huai, Y., Liu, D., Bradley, J.K., Meng, X., Kaftan, T., Franklin, M.J., Ghodsi, A. and Zaharia, M. (2015) ‘Spark SQL: relational data processing in Spark’, \emph{Proceedings of the 2015 ACM SIGMOD International Conference on Management of Data}, pp. 1383–1394. doi:10.1145/2723372.2742797.
+\item boyd, d. and Crawford, K. (2012) ‘Critical questions for big data’, \emph{Information, Communication \& Society}, 15(5), pp. 662–679. doi:10.1080/1369118X.2012.678878.
+\item Breiman, L. (2001) ‘Random forests’, \emph{Machine Learning}, 45(1), pp. 5–32. doi:10.1023/A:1010933404324.
+\item Constante, F., Silva, F. and Pereira, A. (2019) \emph{DataCo smart supply chain for big data analysis} [Dataset]. Mendeley Data, Version 5. doi:10.17632/8gx2fvg2k6.5. Kaggle copy available at: \url{https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis} (Accessed: 6 December 2026).
+\item Dean, J. and Ghemawat, S. (2008) ‘MapReduce: simplified data processing on large clusters’, \emph{Communications of the ACM}, 51(1), pp. 107–113. doi:10.1145/1327452.1327492.
+\item Fawcett, T. (2006) ‘An introduction to ROC analysis’, \emph{Pattern Recognition Letters}, 27(8), pp. 861–874. doi:10.1016/j.patrec.2005.10.010.
+\item Friedman, J.H. (2001) ‘Greedy function approximation: a gradient boosting machine’, \emph{Annals of Statistics}, 29(5), pp. 1189–1232. doi:10.1214/aos/1013203451.
+\item Gandomi, A. and Haider, M. (2015) ‘Beyond the hype: big data concepts, methods, and analytics’, \emph{International Journal of Information Management}, 35(2), pp. 137–144. doi:10.1016/j.ijinfomgt.2014.10.007.
+\item Kaufman, S., Rosset, S., Perlich, C. and Stitelman, O. (2012) ‘Leakage in data mining: formulation, detection, and avoidance’, \emph{ACM Transactions on Knowledge Discovery from Data}, 6(4), article 15. doi:10.1145/2382577.2382579.
+\item Laney, D. (2001) \emph{3D data management: controlling data volume, velocity and variety}. META Group Application Delivery Strategies, File 949.
+\item Meng, X., Bradley, J., Yavuz, B., Sparks, E., Venkataraman, S., Liu, D., Freeman, J., Tsai, D.B., Amde, M., Owen, S., Xin, D., Xin, R., Franklin, M.J., Zadeh, R., Zaharia, M. and Talwalkar, A. (2016) ‘MLlib: machine learning in Apache Spark’, \emph{Journal of Machine Learning Research}, 17(34), pp. 1–7.
+\item Rousseeuw, P.J. (1987) ‘Silhouettes: a graphical aid to the interpretation and validation of cluster analysis’, \emph{Journal of Computational and Applied Mathematics}, 20, pp. 53–65. doi:10.1016/0377-0427(87)90125-7.
+\item Waller, M.A. and Fawcett, S.E. (2013) ‘Data science, predictive analytics, and big data: a revolution that will transform supply chain design and management’, \emph{Journal of Business Logistics}, 34(2), pp. 77–84. doi:10.1111/jbl.12010.
+\item Wang, G., Gunasekaran, A., Ngai, E.W.T. and Papadopoulos, T. (2016) ‘Big data analytics in logistics and supply chain management: certain investigations for research and applications’, \emph{International Journal of Production Economics}, 176, pp. 98–110. doi:10.1016/j.ijpe.2016.03.014.
+\item Zaharia, M., Chowdhury, M., Das, T., Dave, A., Ma, J., McCauley, M., Franklin, M.J., Shenker, S. and Stoica, I. (2012) ‘Resilient distributed datasets: a fault-tolerant abstraction for in-memory cluster computing’, \emph{Proceedings of the 9th USENIX Symposium on Networked Systems Design and Implementation (NSDI 12)}, pp. 15–28.
+\item Zaharia, M., Xin, R.S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M.J., Ghodsi, A., Gonzalez, J., Shenker, S. and Stoica, I. (2016) ‘Apache Spark: a unified engine for big data processing’, \emph{Communications of the ACM}, 59(11), pp. 56–65. doi:10.1145/2934664.
+\end{list}}
+% ================= APPENDICES =================
+\clearpage
+\appendix
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{headblue}}{\thesection:}{0.5em}{}[{\vspace{2pt}\color{headblue}\titlerule[1.2pt]}]
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\addtocontents{toc}{\protect\setlength{\protect\cftsecnumwidth}{7.2em}}
+{\sloppy
+\section{Reproduction Steps}\label{app:repro}
+The following steps reproduce every result and figure in this report on a Windows computer.
+
+\begin{enumerate}
+  \item Download \texttt{DataCoSupplyChainDataset.\allowbreak{}csv} from the direct link in Section 4.1 and place it, unchanged, in \texttt{data\textbackslash{}\allowbreak{}raw\textbackslash{}\allowbreak{}} inside the project folder \texttt{DataCo\_\allowbreak{}Supply\_\allowbreak{}Chain\_\allowbreak{}Assignment}.
+  \item Create a Python 3.12 virtual environment in \texttt{.\allowbreak{}venv} and install the pinned packages: \texttt{.\allowbreak{}venv\textbackslash{}\allowbreak{}Scripts\textbackslash{}\allowbreak{}python.\allowbreak{}exe -m pip install -r requirements.\allowbreak{}txt} (PySpark 3.5.6). Extract an OpenJDK 17 runtime to \texttt{tools\textbackslash{}\allowbreak{}jdk-17.\allowbreak{}0.\allowbreak{}21.\allowbreak{}1+2-jre}.
+  \item Open Windows PowerShell in the project folder and confirm the environment: \texttt{.\allowbreak{}venv\textbackslash{}\allowbreak{}Scripts\textbackslash{}\allowbreak{}python.\allowbreak{}exe --version}, the PySpark version, and \texttt{tools\textbackslash{}\allowbreak{}jdk-17.\allowbreak{}0.\allowbreak{}21.\allowbreak{}1+2-jre\textbackslash{}\allowbreak{}bin\textbackslash{}\allowbreak{}java.\allowbreak{}exe -version} (Figure~\ref{fig:env}).
+  \item Run the scripts in order: \texttt{.\allowbreak{}\textbackslash{}\allowbreak{}scripts\textbackslash{}\allowbreak{}run\_\allowbreak{}data\_\allowbreak{}profile.\allowbreak{}ps1}; \texttt{.\allowbreak{}\textbackslash{}\allowbreak{}scripts\textbackslash{}\allowbreak{}run\_\allowbreak{}clean\_\allowbreak{}data.\allowbreak{}ps1}; \texttt{.\allowbreak{}\textbackslash{}\allowbreak{}scripts\textbackslash{}\allowbreak{}run\_\allowbreak{}project\_\allowbreak{}spark.\allowbreak{}ps1 -ScriptName 03\_\allowbreak{}spark\_\allowbreak{}sql\_\allowbreak{}eda.\allowbreak{}py}; \texttt{-ScriptName 04\_\allowbreak{}customer\_\allowbreak{}clustering\_\allowbreak{}and\_\allowbreak{}models.\allowbreak{}py}; \texttt{-ScriptName 05\_\allowbreak{}gbt\_\allowbreak{}and\_\allowbreak{}spark\_\allowbreak{}scaling.\allowbreak{}py}. Each script writes its tables to \texttt{results\textbackslash{}\allowbreak{}tables\textbackslash{}\allowbreak{}} and refuses to overwrite earlier outputs, so move old outputs aside before a re-run.
+  \item Open Tableau Public, connect each worksheet to the corresponding CSV file in \texttt{results\textbackslash{}\allowbreak{}tables\textbackslash{}\allowbreak{}} (each file name describes its content, for example \texttt{06\_\allowbreak{}shipping\_\allowbreak{}mode\_\allowbreak{}performance.\allowbreak{}csv}), create extracts, and build the three dashboards shown in Figures~\ref{fig:dash1}, \ref{fig:dash2} and~\ref{fig:dash3}.
+  \item To publish the dashboards, choose \emph{File → Save to Tableau Public As…} in Tableau Public, sign in, and enable \emph{Show Sheets as Tabs} on the published page (links in \ref{app:live}).
+\end{enumerate}
+\clearpage
+\section{Live Interactive Dashboards}\label{app:live}
+The three dashboards in Section 6 are published on Tableau Public and can be opened in any web browser without an account. In the live versions, hovering over any mark shows its exact values, and the tabs at the top switch between the three dashboards. They are built from the same Spark output files as the static screenshots in Figures~\ref{fig:dash1}, \ref{fig:dash2} and~\ref{fig:dash3}.
+
+\begin{table}[H]
+\centering
+\caption{Published Tableau Public dashboards (published 24 December 2026)}\label{tab:live}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{>{\raggedright\arraybackslash}m{\dimexpr0.78\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}m{\dimexpr0.22\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{headblue}\textcolor{white}{\sffamily\bfseries Dashboard and link} & \textcolor{white}{\sffamily\bfseries QR code} \\
+\midrule
+\textbf{Dashboard 1: Delivery Operations} (static copy: Figure~\ref{fig:dash1})\newline \href{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/1DeliveryOperations}{\nolinkurl{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/1DeliveryOperations}} & \raisebox{-0.5\height}{\qrcode[height=2.1cm]{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/1DeliveryOperations}} \\
+\rowcolor{rowtint}\textbf{Dashboard 2: Products and Customer Segments} (static copy: Figure~\ref{fig:dash2})\newline \href{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/2ProductsandCustomerSegments}{\nolinkurl{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/2ProductsandCustomerSegments}} & \raisebox{-0.5\height}{\qrcode[height=2.1cm]{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/2ProductsandCustomerSegments}} \\
+\textbf{Dashboard 3: Model Results} (static copy: Figure~\ref{fig:dash3})\newline \href{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/3ModelResults}{\nolinkurl{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/3ModelResults}} & \raisebox{-0.5\height}{\qrcode[height=2.1cm]{https://public.tableau.com/views/DataCo_Supply_Chain_Dashboards/3ModelResults}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Author profile: \href{https://public.tableau.com/app/profile/raju.shah8662}{\nolinkurl{https://public.tableau.com/app/profile/raju.shah8662}}
+
+\clearpage
+\section{Evidence of Installation and Execution}\label{app:evidence}
+All screenshots were captured on the author's computer. The PowerShell captures begin with \texttt{whoami} and \texttt{hostname}, showing user \texttt{raju\_\allowbreak{}shah\textbackslash{}\allowbreak{}rajus} on computer \texttt{Raju\_\allowbreak{}Shah}.
+
+To keep each result next to its evidence, the screenshots are placed in the main body beside the text that describes them. Table~\ref{tab:evidence} lists every screenshot, the script it comes from and where it appears.
+
+\begin{table}[H]
+\centering
+\caption{Index of installation and execution screenshots}\label{tab:evidence}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr0.56\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr0.12\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.20\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr0.12\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{headblue}\textcolor{white}{\sffamily\bfseries Step shown} & \textcolor{white}{\sffamily\bfseries Script} & \textcolor{white}{\sffamily\bfseries Screenshot} & \textcolor{white}{\sffamily\bfseries Page} \\
+\midrule
+Software installed: Python, PySpark, Java 17 & -- & Figure~\ref{fig:env} & \pageref{fig:env} \\
+\rowcolor{rowtint}Software installed: Tableau Public 2026.3.2 & -- & Figure~\ref{fig:tableau} & \pageref{fig:tableau} \\
+Data profile, start (rows, columns, schema) & 01 & Figure~\ref{fig:profile-start} & \pageref{fig:profile-start} \\
+\rowcolor{rowtint}Data profile, end (target and leakage check) & 01 & Figure~\ref{fig:profile-end} & \pageref{fig:profile-end} \\
+Cleaning and column retention & 02 & Figure~\ref{fig:clean} & \pageref{fig:clean} \\
+\rowcolor{rowtint}Spark SQL: shipping mode, market, region & 03 & Figure~\ref{fig:sql-modes} & \pageref{fig:sql-modes} \\
+Spark SQL: monthly performance & 03 & Figure~\ref{fig:sql-monthly} & \pageref{fig:sql-monthly} \\
+\rowcolor{rowtint}Spark SQL: category profitability & 03 & Figure~\ref{fig:sql-categories} & \pageref{fig:sql-categories} \\
+K-Means clustering (silhouette, k = 2 to 6) & 04 & Figure~\ref{fig:clustering} & \pageref{fig:clustering} \\
+\rowcolor{rowtint}Logistic Regression and Random Forest & 04 & Figure~\ref{fig:models} & \pageref{fig:models} \\
+Gradient-Boosted Trees and core scaling & 05 & Figure~\ref{fig:gbt-scaling} & \pageref{fig:gbt-scaling} \\
+\rowcolor{rowtint}Tableau dashboard 1: delivery operations & -- & Figure~\ref{fig:dash1} & \pageref{fig:dash1} \\
+Tableau dashboard 2: products and segments & -- & Figure~\ref{fig:dash2} & \pageref{fig:dash2} \\
+\rowcolor{rowtint}Tableau dashboard 3: model results & -- & Figure~\ref{fig:dash3} & \pageref{fig:dash3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+\clearpage
+\section{Complete Source Code}\label{app:code}
+\textbf{Authorship and tools.} AI assistance (Claude, Anthropic) contributed to the project scripts, report text and Tableau workbook. The complete scripts used are included below; no third-party code was copied.
+
+\subsection{01\_data\_profile.py}
+\lstinputlisting[language=python]{../scripts/01_data_profile.py}
+
+\subsection{02\_clean\_data.py}
+\lstinputlisting[language=python]{../scripts/02_clean_data.py}
+
+\subsection{03\_spark\_sql\_eda.py}
+\lstinputlisting[language=python]{../scripts/03_spark_sql_eda.py}
+
+\subsection{04\_customer\_clustering\_and\_models.py}
+\lstinputlisting[language=python]{../scripts/04_customer_clustering_and_models.py}
+
+\subsection{05\_gbt\_and\_spark\_scaling.py}
+\lstinputlisting[language=python]{../scripts/05_gbt_and_spark_scaling.py}
+
+\subsection{run\_project\_spark.ps1}
+\lstinputlisting[language=PowerShell]{../scripts/run_project_spark.ps1}
+
+\subsection{run\_data\_profile.ps1}
+\lstinputlisting[language=PowerShell]{../scripts/run_data_profile.ps1}
+
+\subsection{run\_clean\_data.ps1}
+\lstinputlisting[language=PowerShell]{../scripts/run_clean_data.ps1}
+
+\subsection{requirements.txt}
+\lstinputlisting[language={}]{../requirements.txt}
+\end{document}

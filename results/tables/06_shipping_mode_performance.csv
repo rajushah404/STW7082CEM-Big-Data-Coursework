@@ -1,0 +1,5 @@
+shipping_mode,orders,late_orders,late_delivery_rate,mean_scheduled_days
+First Class,10079,9602,0.9527,1.0
+Second Class,12778,9803,0.7672,2.0
+Same Day,3571,1648,0.4615,0.0
+Standard Class,39324,14995,0.3813,4.0

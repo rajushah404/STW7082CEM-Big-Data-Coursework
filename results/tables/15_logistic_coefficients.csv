@@ -1,0 +1,59 @@
+feature,coefficient
+LogisticRegression_0_ohe_Standard Class,-0.8159849361748874
+LogisticRegression_0_ohe_Second Class,0.34410970811892805
+LogisticRegression_0_ohe_First Class,1.667105327463577
+LogisticRegression_0_ohe_Same Day,-1.4614525931812292
+LogisticRegression_0_ohe___unknown,0.0
+LogisticRegression_1_ohe_LATAM,-0.01564134593084713
+LogisticRegression_1_ohe_Pacific Asia,0.011767568969530219
+LogisticRegression_1_ohe_Europe,0.009703879921029345
+LogisticRegression_1_ohe_USCA,-0.004817665176391518
+LogisticRegression_1_ohe_Africa,0.006226138982948335
+LogisticRegression_1_ohe___unknown,0.0
+LogisticRegression_2_ohe_Central America,0.010168792291397956
+LogisticRegression_2_ohe_Western Europe,0.0497320854393633
+LogisticRegression_2_ohe_South America,-0.023124225623014107
+LogisticRegression_2_ohe_Oceania,0.0029403359773768106
+LogisticRegression_2_ohe_Caribbean,-0.058426555669864
+LogisticRegression_2_ohe_West of USA,-0.014975813026558283
+LogisticRegression_2_ohe_Southeast Asia,0.014633529256198232
+LogisticRegression_2_ohe_East of USA,0.024299004735133987
+LogisticRegression_2_ohe_South Asia,-0.0014347962578907993
+LogisticRegression_2_ohe_Northern Europe,-0.06148345074369862
+LogisticRegression_2_ohe_West Asia,0.025456299139605888
+LogisticRegression_2_ohe_Eastern Asia,0.0016472924125598806
+LogisticRegression_2_ohe_Southern Europe,-0.035076767934010586
+LogisticRegression_2_ohe_US Center,-0.01961475894906815
+LogisticRegression_2_ohe_South of  USA,0.060547718105991494
+LogisticRegression_2_ohe_Eastern Europe,0.020718258059770678
+LogisticRegression_2_ohe_West Africa,-0.0829155543739563
+LogisticRegression_2_ohe_North Africa,-0.002960265920710163
+LogisticRegression_2_ohe_East Africa,0.09257925284158863
+LogisticRegression_2_ohe_Central Africa,0.11379485312122874
+LogisticRegression_2_ohe_Southern Africa,0.014381520410933085
+LogisticRegression_2_ohe_Canada,-0.30413038255083386
+LogisticRegression_2_ohe_Central Asia,0.08025895043176445
+LogisticRegression_2_ohe___unknown,0.0
+LogisticRegression_3_ohe_Consumer,-0.0007609456087145441
+LogisticRegression_3_ohe_Corporate,-0.005503055594877179
+LogisticRegression_3_ohe_Home Office,0.009201640807730118
+LogisticRegression_3_ohe___unknown,0.0
+LogisticRegression_4_ohe_0,-0.01433732607615555
+LogisticRegression_4_ohe_1,0.01433732607615496
+LogisticRegression_4_ohe___unknown,0.0
+Days for shipment (scheduled),-0.2437096788359297
+order_month,-0.003545489840422327
+order_weekday,-0.004511964082597259
+order_hour,0.01549790551343595
+line_items,-0.00983701887834751
+total_quantity,0.006803170976077593
+unique_products,0.012102757843202989
+unique_categories,0.013039407918708086
+order_value,-0.0001519206642229511
+total_discount,2.5638473746420823e-05
+avg_discount_rate,-0.17655720178908826
+avg_product_price,0.00042718875976656065
+history_order_count,-0.00047579438318279905
+history_avg_order_value,6.420080434156587e-05
+history_avg_quantity,-0.0001160913730904996
+history_avg_discount_rate,0.07540316618785874

@@ -1,0 +1,49 @@
+{
+  "input_rows": 180519,
+  "distinct_orders": 65752,
+  "train_orders": 52601,
+  "test_orders": 13151,
+  "split_method": "chronological timestamp cutoff near 80/20; whole orders kept together",
+  "split_reason": "holds out the latest orders to reflect future prediction",
+  "training_cutoff_timestamp": "2017-07-09 22:53:00",
+  "split_target_counts": {
+    "train": {
+      "1.0": 28820,
+      "0.0": 23781
+    },
+    "test": {
+      "1.0": 7228,
+      "0.0": 5923
+    }
+  },
+  "cluster_method": "K-Means on prior-order features; fit on training period only",
+  "cluster_features": [
+    "history_order_count",
+    "history_avg_order_value",
+    "history_avg_quantity",
+    "history_avg_discount_rate"
+  ],
+  "selected_k": 2,
+  "selected_k_silhouette": 0.7116876388462036,
+  "model_tuning": "3-fold cross-validation within the training period",
+  "model_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.6988061744354042,
+      "f1": 0.6940542029313301,
+      "weightedPrecision": 0.7397853004916204,
+      "weightedRecall": 0.6988061744354042,
+      "roc_auc": 0.7329546744557365,
+      "best_reg_param": 0.01,
+      "best_elastic_net_param": 0.0
+    },
+    "Random Forest": {
+      "accuracy": 0.7166755379819025,
+      "f1": 0.7139877126271019,
+      "weightedPrecision": 0.7489914341258249,
+      "weightedRecall": 0.7166755379819025,
+      "roc_auc": 0.7562074523811906,
+      "best_num_trees": 50,
+      "best_max_depth": 14
+    }
+  }
+}

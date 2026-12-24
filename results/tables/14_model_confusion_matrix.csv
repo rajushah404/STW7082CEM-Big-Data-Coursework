@@ -1,0 +1,9 @@
+model,label,prediction,count
+Logistic Regression,0.0,0.0,5154
+Logistic Regression,0.0,1.0,769
+Logistic Regression,1.0,0.0,3192
+Logistic Regression,1.0,1.0,4036
+Random Forest,0.0,0.0,5104
+Random Forest,0.0,1.0,819
+Random Forest,1.0,0.0,2907
+Random Forest,1.0,1.0,4321

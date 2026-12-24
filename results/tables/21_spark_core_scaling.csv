@@ -1,0 +1,5 @@
+cores,input_rows,read_seconds,aggregate_seconds,model_fit_seconds,total_seconds,speedup_vs_1_core
+1,180519,2.6,4.94,11.27,18.81,1.0
+2,180519,1.51,2.83,5.23,9.58,1.96
+4,180519,0.99,2.3,3.32,6.61,2.85
+24,180519,0.62,1.71,3.08,5.41,3.48

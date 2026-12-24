@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------
+# DataCo Supply Chain Assignment - files not tracked in git
+# ---------------------------------------------------------------
+
+# --- Dataset (large; download from Kaggle, see README) ----------
+# Raw file is ~96 MB and the cleaned file ~73 MB (GitHub limit 100 MB).
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/DescriptionDataCoSupplyChain.csv
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+
+# --- Python environment and caches ------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- Project-local tools (reinstall, see README) -----------------
+# Java 17 runtime (~170 MB) and the Tectonic LaTeX engine.
+tools/
+
+# --- Spark / Hadoop runtime files --------------------------------
+tmp/
+spark-warehouse/
+metastore_db/
+derby.log
+blockmgr-*/
+*.lck
+liblz4-java-*
+
+# --- LaTeX build files (keep .tex and the final .pdf) ------------
+*.aux
+*.lof
+*.lot
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+report/*.log
+
+# --- Tableau backups and recovery files --------------------------
+~*.twbr
+*.twbr
+*.tdsr
+*.twb~
+Tableau Repository/
+
+# --- Office lock / temporary files -------------------------------
+~$*
+*.tmp
+*.bak
+
+# --- Secrets ------------------------------------------------------
+.env
+*.env
+
+# --- OS and editor files -------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,59 @@
+feature,importance
+Days for shipment (scheduled),0.21335858018396725
+RandomForest_0_ohe_Standard Class,0.19620261833963615
+RandomForest_0_ohe_First Class,0.10915525612618979
+order_hour,0.09059264635885024
+RandomForest_0_ohe_Second Class,0.053195535664456006
+RandomForest_0_ohe_Same Day,0.03874294789169658
+avg_discount_rate,0.024279189649811392
+avg_product_price,0.02373479144430757
+total_discount,0.023277896108271676
+order_value,0.021965751448658897
+history_avg_order_value,0.020581102812959245
+history_avg_discount_rate,0.019761283937098653
+history_avg_quantity,0.019729114532587185
+total_quantity,0.018700978069873787
+order_month,0.016654861933279374
+order_weekday,0.015230257064641784
+history_order_count,0.013820206133645931
+unique_products,0.00721987839409843
+line_items,0.007176978779679678
+unique_categories,0.007020426081293564
+RandomForest_3_ohe_Consumer,0.004273464330723249
+RandomForest_3_ohe_Corporate,0.004117158897821564
+RandomForest_3_ohe_Home Office,0.003392159425106688
+RandomForest_1_ohe_LATAM,0.002179597768554845
+RandomForest_2_ohe_Central America,0.0021434592399997
+RandomForest_2_ohe_Oceania,0.0021429015805353286
+RandomForest_1_ohe_Pacific Asia,0.002105869323332681
+RandomForest_2_ohe_South America,0.002028112321337982
+RandomForest_1_ohe_USCA,0.0019642331852482158
+RandomForest_2_ohe_South Asia,0.001935806515526818
+RandomForest_2_ohe_Southeast Asia,0.0018994844107494743
+RandomForest_2_ohe_Caribbean,0.0018592808347448297
+RandomForest_1_ohe_Europe,0.0018380311916451606
+RandomForest_2_ohe_Northern Europe,0.0018161704545604882
+RandomForest_2_ohe_West of USA,0.0018136143751328378
+RandomForest_4_ohe_1,0.0018020812107381796
+RandomForest_2_ohe_Western Europe,0.0017991745813738954
+RandomForest_1_ohe_Africa,0.0017686663478354533
+RandomForest_2_ohe_East of USA,0.001694870703201998
+RandomForest_4_ohe_0,0.0016622338326632588
+RandomForest_2_ohe_Eastern Asia,0.0016138710644454837
+RandomForest_2_ohe_Southern Europe,0.001601753879970613
+RandomForest_2_ohe_US Center,0.0014719659696140585
+RandomForest_2_ohe_West Africa,0.0014335354005084746
+RandomForest_2_ohe_West Asia,0.001431060489242123
+RandomForest_2_ohe_South of  USA,0.0013752863325244597
+RandomForest_2_ohe_Eastern Europe,0.0011886398065832726
+RandomForest_2_ohe_North Africa,0.0010654786255954428
+RandomForest_2_ohe_East Africa,0.001001900273273334
+RandomForest_2_ohe_Central Africa,0.0009318082248322457
+RandomForest_2_ohe_Southern Africa,0.0008985676463163086
+RandomForest_2_ohe_Canada,0.0008765082052495162
+RandomForest_2_ohe_Central Asia,0.0004729525960088372
+RandomForest_0_ohe___unknown,0.0
+RandomForest_1_ohe___unknown,0.0
+RandomForest_2_ohe___unknown,0.0
+RandomForest_3_ohe___unknown,0.0
+RandomForest_4_ohe___unknown,0.0

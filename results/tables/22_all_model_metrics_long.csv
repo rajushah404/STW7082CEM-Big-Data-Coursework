@@ -1,0 +1,19 @@
+model,metric,value
+Gradient-Boosted Trees,Accuracy,0.7196
+Gradient-Boosted Trees,F1 (weighted),0.7161
+Gradient-Boosted Trees,Late-class recall,0.5894
+Gradient-Boosted Trees,Precision (weighted),0.7569
+Gradient-Boosted Trees,ROC-AUC,0.7576
+Gradient-Boosted Trees,Recall (weighted),0.7196
+Logistic Regression,Accuracy,0.6988
+Logistic Regression,F1 (weighted),0.6941
+Logistic Regression,Late-class recall,0.5584
+Logistic Regression,Precision (weighted),0.7398
+Logistic Regression,ROC-AUC,0.733
+Logistic Regression,Recall (weighted),0.6988
+Random Forest,Accuracy,0.7167
+Random Forest,F1 (weighted),0.714
+Random Forest,Late-class recall,0.5978
+Random Forest,Precision (weighted),0.749
+Random Forest,ROC-AUC,0.7562
+Random Forest,Recall (weighted),0.7167

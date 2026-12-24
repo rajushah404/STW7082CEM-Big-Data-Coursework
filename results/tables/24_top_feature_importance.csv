@@ -1,0 +1,25 @@
+model,feature,importance
+Random Forest,Days for shipment (scheduled),0.2134
+Random Forest,Shipping Mode = Standard Class,0.1962
+Random Forest,Shipping Mode = First Class,0.1092
+Random Forest,order_hour,0.0906
+Random Forest,Shipping Mode = Second Class,0.0532
+Random Forest,Shipping Mode = Same Day,0.0387
+Random Forest,avg_discount_rate,0.0243
+Random Forest,avg_product_price,0.0237
+Random Forest,total_discount,0.0233
+Random Forest,order_value,0.022
+Random Forest,history_avg_order_value,0.0206
+Random Forest,history_avg_discount_rate,0.0198
+Gradient-Boosted Trees,Shipping Mode = Standard Class,0.3662
+Gradient-Boosted Trees,Shipping Mode = First Class,0.2324
+Gradient-Boosted Trees,order_hour,0.1408
+Gradient-Boosted Trees,Shipping Mode = Same Day,0.0742
+Gradient-Boosted Trees,Shipping Mode = Second Class,0.0337
+Gradient-Boosted Trees,Days for shipment (scheduled),0.0301
+Gradient-Boosted Trees,order_month,0.0164
+Gradient-Boosted Trees,total_discount,0.0106
+Gradient-Boosted Trees,history_avg_quantity,0.0092
+Gradient-Boosted Trees,order_value,0.0089
+Gradient-Boosted Trees,avg_product_price,0.0084
+Gradient-Boosted Trees,total_quantity,0.0078

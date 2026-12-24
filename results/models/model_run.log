@@ -1,0 +1,224 @@
+26/12/15 10:18:23 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 10:18:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 1:>                                                        (0 + 18) / 18]
+
+[Stage 1:===>                                                     (1 + 17) / 18]
+
+                                                                                
+
+[Stage 2:>                                                        (0 + 18) / 18]
+
+[Stage 2:======>                                                  (2 + 16) / 18]
+
+                                                                                
+
+[Stage 8:===============================================>         (15 + 3) / 18]
+
+                                                                                
+26/12/15 10:18:32 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+
+[Stage 18:>                                                       (0 + 18) / 18]
+
+[Stage 18:===>                                                    (1 + 17) / 18]
+
+[Stage 20:>                                                       (0 + 14) / 14]
+
+[Stage 20:========================================>               (10 + 4) / 14]
+
+[Stage 23:>                                                       (0 + 12) / 12]
+
+[Stage 27:>                                                       (0 + 24) / 24]
+
+[Stage 27:=====================>                                  (9 + 15) / 24]
+
+                                                                                
+26/12/15 10:18:41 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/12/15 10:18:41 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+26/12/15 10:19:35 WARN DAGScheduler: Broadcasting large task binary with size 1596.3 KiB
+26/12/15 10:19:35 WARN DAGScheduler: Broadcasting large task binary with size 1596.3 KiB
+26/12/15 10:19:36 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+26/12/15 10:19:36 WARN DAGScheduler: Broadcasting large task binary with size 1135.1 KiB
+26/12/15 10:19:37 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/15 10:19:38 WARN DAGScheduler: Broadcasting large task binary with size 5.6 MiB
+
+[Stage 1651:>                                                       (0 + 8) / 8]
+
+                                                                                
+26/12/15 10:19:39 WARN DAGScheduler: Broadcasting large task binary with size 7.9 MiB
+
+[Stage 1653:>                                                       (0 + 8) / 8]
+26/12/15 10:19:39 WARN DAGScheduler: Broadcasting large task binary with size 1050.6 KiB
+
+                                                                                
+26/12/15 10:19:40 WARN DAGScheduler: Broadcasting large task binary with size 10.8 MiB
+
+[Stage 1655:>                                                       (0 + 8) / 8]
+
+[Stage 1655:============================>                           (4 + 4) / 8]
+26/12/15 10:19:41 WARN DAGScheduler: Broadcasting large task binary with size 1276.9 KiB
+
+                                                                                
+26/12/15 10:19:42 WARN DAGScheduler: Broadcasting large task binary with size 14.2 MiB
+
+[Stage 1657:>                                                       (0 + 8) / 8]
+26/12/15 10:19:43 WARN DAGScheduler: Broadcasting large task binary with size 1495.7 KiB
+
+                                                                                
+26/12/15 10:19:44 WARN DAGScheduler: Broadcasting large task binary with size 9.2 MiB
+
+[Stage 1659:>                                                       (0 + 8) / 8]
+
+                                                                                
+26/12/15 10:19:47 WARN DAGScheduler: Broadcasting large task binary with size 1593.9 KiB
+26/12/15 10:19:47 WARN DAGScheduler: Broadcasting large task binary with size 1593.9 KiB
+26/12/15 10:19:48 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+26/12/15 10:19:48 WARN DAGScheduler: Broadcasting large task binary with size 1129.7 KiB
+26/12/15 10:19:49 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/15 10:19:50 WARN DAGScheduler: Broadcasting large task binary with size 5.6 MiB
+
+[Stage 1764:===================================>                    (5 + 3) / 8]
+
+                                                                                
+26/12/15 10:19:51 WARN DAGScheduler: Broadcasting large task binary with size 8.0 MiB
+
+[Stage 1766:>                                                       (0 + 8) / 8]
+26/12/15 10:19:51 WARN DAGScheduler: Broadcasting large task binary with size 1081.9 KiB
+
+                                                                                
+26/12/15 10:19:52 WARN DAGScheduler: Broadcasting large task binary with size 10.9 MiB
+
+[Stage 1768:>                                                       (0 + 8) / 8]
+26/12/15 10:19:53 WARN DAGScheduler: Broadcasting large task binary with size 1312.2 KiB
+
+                                                                                
+26/12/15 10:19:54 WARN DAGScheduler: Broadcasting large task binary with size 14.4 MiB
+
+[Stage 1770:>                                                       (0 + 8) / 8]
+
+[Stage 1770:==============>                                         (2 + 6) / 8]
+26/12/15 10:19:55 WARN DAGScheduler: Broadcasting large task binary with size 1527.8 KiB
+
+                                                                                
+26/12/15 10:19:56 WARN DAGScheduler: Broadcasting large task binary with size 9.3 MiB
+26/12/15 10:19:59 WARN DAGScheduler: Broadcasting large task binary with size 1546.3 KiB
+26/12/15 10:19:59 WARN DAGScheduler: Broadcasting large task binary with size 1546.3 KiB
+26/12/15 10:20:00 WARN DAGScheduler: Broadcasting large task binary with size 2.4 MiB
+26/12/15 10:20:00 WARN DAGScheduler: Broadcasting large task binary with size 1105.3 KiB
+26/12/15 10:20:00 WARN DAGScheduler: Broadcasting large task binary with size 3.6 MiB
+26/12/15 10:20:01 WARN DAGScheduler: Broadcasting large task binary with size 5.4 MiB
+26/12/15 10:20:02 WARN DAGScheduler: Broadcasting large task binary with size 7.6 MiB
+
+[Stage 1879:>                                                       (0 + 8) / 8]
+26/12/15 10:20:03 WARN DAGScheduler: Broadcasting large task binary with size 1017.9 KiB
+
+                                                                                
+26/12/15 10:20:03 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+
+[Stage 1881:>                                                       (0 + 8) / 8]
+
+[Stage 1881:==========================================>             (6 + 2) / 8]
+26/12/15 10:20:04 WARN DAGScheduler: Broadcasting large task binary with size 1243.9 KiB
+
+                                                                                
+26/12/15 10:20:05 WARN DAGScheduler: Broadcasting large task binary with size 13.7 MiB
+
+[Stage 1883:>                                                       (0 + 8) / 8]
+
+[Stage 1883:=====================>                                  (3 + 5) / 8]
+26/12/15 10:20:06 WARN DAGScheduler: Broadcasting large task binary with size 1457.6 KiB
+
+                                                                                
+26/12/15 10:20:06 WARN DAGScheduler: Broadcasting large task binary with size 8.9 MiB
+26/12/15 10:20:10 WARN DAGScheduler: Broadcasting large task binary with size 1609.0 KiB
+26/12/15 10:20:10 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB
+26/12/15 10:20:11 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+
+[Stage 1936:=======>                                                (1 + 7) / 8]
+
+                                                                                
+26/12/15 10:20:12 WARN DAGScheduler: Broadcasting large task binary with size 6.0 MiB
+26/12/15 10:20:13 WARN DAGScheduler: Broadcasting large task binary with size 8.6 MiB
+
+[Stage 1940:>                                                       (0 + 8) / 8]
+
+[Stage 1940:=======>                                                (1 + 7) / 8]
+26/12/15 10:20:14 WARN DAGScheduler: Broadcasting large task binary with size 1234.4 KiB
+
+                                                                                
+26/12/15 10:20:15 WARN DAGScheduler: Broadcasting large task binary with size 12.0 MiB
+
+[Stage 1942:>                                                       (0 + 8) / 8]
+
+[Stage 1942:============================>                           (4 + 4) / 8]
+26/12/15 10:20:16 WARN DAGScheduler: Broadcasting large task binary with size 1539.6 KiB
+
+                                                                                
+26/12/15 10:20:17 WARN DAGScheduler: Broadcasting large task binary with size 16.2 MiB
+
+[Stage 1944:>                                                       (0 + 8) / 8]
+
+[Stage 1944:=======>                                                (1 + 7) / 8]
+26/12/15 10:20:18 WARN DAGScheduler: Broadcasting large task binary with size 1853.1 KiB
+
+                                                                                
+26/12/15 10:20:19 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+
+[Stage 1946:>                                                       (0 + 8) / 8]
+26/12/15 10:20:20 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+
+                                                                                
+26/12/15 10:20:20 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:21 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:21 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:22 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:23 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:23 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:24 WARN DAGScheduler: Broadcasting large task binary with size 10.5 MiB
+26/12/15 10:20:24 WARN DAGScheduler: Broadcasting large task binary with size 10.6 MiB
+26/12/15 10:20:25 WARN DAGScheduler: Broadcasting large task binary with size 10.6 MiB
+26/12/15 10:20:25 WARN DAGScheduler: Broadcasting large task binary with size 10.6 MiB
+26/12/15 10:20:26 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:26 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:26 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:26 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:26 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:27 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:27 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+26/12/15 10:20:27 WARN DAGScheduler: Broadcasting large task binary with size 10.4 MiB
+K-Means k=2; silhouette=0.7117
+K-Means k=3; silhouette=0.4886
+K-Means k=4; silhouette=0.5694
+K-Means k=5; silhouette=0.5423
+K-Means k=6; silhouette=0.5164
+CSV output: F:\BIG DATA\DataCo_Supply_Chain_Assignment\results\tables\14_model_confusion_matrix.csv
+CSV output: F:\BIG DATA\DataCo_Supply_Chain_Assignment\results\tables\17_test_predictions.csv
+Distinct orders: 65,752
+Chronological split: train=52,601; test=13,151
+Selected customer segment count: k=2; silhouette=0.7117
+{
+  "Logistic Regression": {
+    "accuracy": 0.6988061744354042,
+    "f1": 0.6940542029313301,
+    "weightedPrecision": 0.7397853004916204,
+    "weightedRecall": 0.6988061744354042,
+    "roc_auc": 0.7329520816910541,
+    "best_reg_param": 0.01,
+    "best_elastic_net_param": 0.0
+  },
+  "Random Forest": {
+    "accuracy": 0.7166755379819025,
+    "f1": 0.7139877126271019,
+    "weightedPrecision": 0.7489914341258249,
+    "weightedRecall": 0.7166755379819025,
+    "roc_auc": 0.7562036683462486,
+    "best_num_trees": 50,
+    "best_max_depth": 14
+  }
+}
+Model summary: F:\BIG DATA\DataCo_Supply_Chain_Assignment\results\tables\11_model_summary.json
+SUCCESS: The process with PID 2732 (child process of PID 28016) has been terminated.
+SUCCESS: The process with PID 28016 (child process of PID 4004) has been terminated.
+SUCCESS: The process with PID 4004 (child process of PID 29244) has been terminated.

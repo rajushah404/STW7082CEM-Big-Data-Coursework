@@ -362,7 +362,7 @@ The following steps reproduce every result and figure in this report on a Window
   \item To publish the dashboards, choose \emph{File → Save to Tableau Public As…} in Tableau Public, sign in, and enable \emph{Show Sheets as Tabs} on the published page (links in \ref{app:live}).
 \end{enumerate}
 \clearpage
-\section{Live Interactive Dashboards}\label{app:live}
+\section{Live Dashboards and Code Repository}\label{app:live}
 The three dashboards in Section 6 are published on Tableau Public and can be opened in any web browser without an account. In the live versions, hovering over any mark shows its exact values, and the tabs at the top switch between the three dashboards. They are built from the same Spark output files as the static screenshots in Figures~\ref{fig:dash1}, \ref{fig:dash2} and~\ref{fig:dash3}.
 
 \begin{table}[H]
@@ -381,6 +381,14 @@ The three dashboards in Section 6 are published on Tableau Public and can be ope
 \end{tabular}
 \end{table}
 Author profile: \href{https://public.tableau.com/app/profile/raju.shah8662}{\nolinkurl{https://public.tableau.com/app/profile/raju.shah8662}}
+
+\subsection*{Source code repository}
+The complete project (scripts, result tables, Tableau workbook, evidence screenshots and this report) is published on GitHub. The dataset, Python environment and Java runtime are not stored there; its README explains how to recreate them.
+
+\begin{center}
+{\small\href{https://github.com/rajushah404/STW7082CEM-Big-Data-Coursework}{\texttt{https://github.com/rajushah404/STW7082CEM-Big-Data-Coursework}}}\\[8pt]
+\qrcode[height=2.1cm]{https://github.com/rajushah404/STW7082CEM-Big-Data-Coursework}
+\end{center}
 
 \clearpage
 \section{Evidence of Installation and Execution}\label{app:evidence}
@@ -417,7 +425,7 @@ Tableau dashboard 2: products and segments & -- & Figure~\ref{fig:dash2} & \page
 }
 \clearpage
 \section{Complete Source Code}\label{app:code}
-\textbf{Authorship and tools.} AI assistance (Claude, Anthropic) contributed to the project scripts, report text and Tableau workbook. The complete scripts used are included below; no third-party code was copied.
+\textbf{Authorship and tools.} AI assistance (Claude, Anthropic) contributed to the project scripts, report text and Tableau workbook. The complete scripts used are included below and are also available at \href{https://github.com/rajushah404/STW7082CEM-Big-Data-Coursework}{\nolinkurl{https://github.com/rajushah404/STW7082CEM-Big-Data-Coursework}}; no third-party code was copied.
 
 \subsection{01\_data\_profile.py}
 \lstinputlisting[language=python]{../scripts/01_data_profile.py}
